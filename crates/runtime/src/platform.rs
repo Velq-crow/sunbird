@@ -258,7 +258,7 @@ pub enum Tweak {
    SilenceAlert(u64),
    StreamCodecs(crate::codecs::Preferences),
    /// `YouTube` embeds strip the ads from the player's responses. Reaches the
-   /// next embed that opens. x86-64 Windows and Linux only.
+   /// next embed that opens. Android and x86-64 Windows and Linux.
    YoutubeEmbedAds,
    /// A `YouTube` embed the video's owner keeps off other sites reopens on
    /// `youtube-nocookie.com`. x86-64 Windows and Linux only.

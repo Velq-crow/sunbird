@@ -75,6 +75,14 @@ pub mod traffic;
 pub mod update;
 pub mod wasm;
 
+/// Document-start filter for `YouTube` embeds. Desktop also parses inline player data.
+#[cfg(any(target_os = "android", all(x86_desktop, any(windows, target_os = "linux"))))]
+pub const YOUTUBE_EMBED_ADS: &str = if cfg!(target_os = "android") {
+   concat!(include_str!("youtube.js"), "(false);")
+} else {
+   concat!(include_str!("youtube.js"), "(true);")
+};
+
 pub use platform::{
    Align,
    BannerPicture,
